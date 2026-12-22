@@ -1,0 +1,13 @@
+{
+  "source": "codex",
+  "session_id": "00000000-0000-4000-8000-000000000001",
+  "turns": [
+    {
+      "id": "turn-1",
+      "question": "为什么换成玻璃杯？\n请给我课件。",
+      "answer": "方便看清水位。\n[第一版](work/课件.txt)",
+      "references": [{"role": "assistant", "ref": "work/课件.txt"}],
+      "issues": []
+    }
+  ]
+}

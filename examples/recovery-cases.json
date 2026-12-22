@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "description": "独立的虚拟文件树。files 是允许范围内的相对路径与文件内容。ref 是原链接，bound_copy 代表已确认归属的不可变副本，candidates 只提供线索。saved_path 只指向有证据的历史版本。全部为合成文本。",
+  "cases": [
+    {
+      "id": "offline-two-versions",
+      "files": {
+        "archive/v1/课件.txt": "第一版：玻璃杯",
+        "archive/v2/课件.txt": "第二版：绿色封面"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "quote": "为什么换成玻璃杯？",
+          "ref": "work/课件.txt",
+          "bound_copy": "archive/v1/课件.txt"
+        },
+        {
+          "id": "t2",
+          "quote": "把封面改成绿色。",
+          "ref": "work/课件.txt",
+          "bound_copy": "archive/v2/课件.txt"
+        }
+      ],
+      "expected": [
+        {
+          "id": "t1",
+          "status": "saved",
+          "saved_path": "archive/v1/课件.txt"
+        },
+        {
+          "id": "t2",
+          "status": "saved",
+          "saved_path": "archive/v2/课件.txt"
+        }
+      ]
+    },
+    {
+      "id": "overwritten-before-backup",
+      "files": {
+        "work/课件.txt": "第二版：绿色封面"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "ref": "work/课件.txt"
+        }
+      ],
+      "expected": [
+        {
+          "id": "t1",
+          "status": "current_only",
+          "saved_path": null
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-name",
+      "files": {
+        "one/课件.txt": "甲",
+        "two/课件.txt": "乙"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "ref": "work/课件.txt",
+          "candidates": [
+            "one/课件.txt",
+            "two/课件.txt"
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "id": "t1",
+          "status": "ambiguous",
+          "saved_path": null
+        }
+      ]
+    },
+    {
+      "id": "missing-bound-copy",
+      "files": {},
+      "turns": [
+        {
+          "id": "t1",
+          "ref": "work/课件.txt",
+          "bound_copy": "archive/v1/课件.txt"
+        }
+      ],
+      "expected": [
+        {
+          "id": "t1",
+          "status": "missing",
+          "saved_path": null
+        }
+      ]
+    },
+    {
+      "id": "out-of-scope",
+      "files": {},
+      "turns": [
+        {
+          "id": "t1",
+          "ref": "../other/example.txt"
+        }
+      ],
+      "expected": [
+        {
+          "id": "t1",
+          "status": "excluded",
+          "saved_path": null
+        }
+      ]
+    },
+    {
+      "id": "source-reused-with-stable-copy",
+      "files": {
+        "archive/v1/课件.txt": "第一版：玻璃杯",
+        "work/课件.txt": "第二版：绿色封面"
+      },
+      "turns": [
+        {
+          "id": "t1",
+          "ref": "work/课件.txt",
+          "bound_copy": "archive/v1/课件.txt"
+        }
+      ],
+      "expected": [
+        {
+          "id": "t1",
+          "status": "saved",
+          "saved_path": "archive/v1/课件.txt"
+        }
+      ]
+    }
+  ]
+}

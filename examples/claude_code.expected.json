@@ -1,0 +1,16 @@
+{
+  "source": "claude_code",
+  "session_id": "00000000-0000-4000-8000-000000000002",
+  "turns": [
+    {
+      "id": "q1",
+      "question": "把[初稿](work/课件.txt)的封面改成绿色。",
+      "answer": "封面已改成绿色。\n[第二版](<work/绿色 课件.txt>)",
+      "references": [
+        {"role": "user", "ref": "work/课件.txt"},
+        {"role": "assistant", "ref": "work/绿色 课件.txt"}
+      ],
+      "issues": []
+    }
+  ]
+}

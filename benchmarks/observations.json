@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-18",
+  "platform": "macOS arm64",
+  "input_sha256_first": {
+    ".claude/projects/-synthetic/00000000-0000-4000-8000-000000000002.jsonl": "ccc697857b6957a9310e191851ac11cdbea8009f578146601d5b2b0e5cca3c22",
+    ".codex/sessions/2026/01/15/rollout-2026-01-15T12-01-00-00000000-0000-4000-8000-000000000001.jsonl": "e217b34496af9c08a6a91e20af8fa48909030697f84bbaf56b79c1355843f2df",
+    ".codex/sessions/2026/01/15/rollout-2026-01-15T12-03-00-00000000-0000-4000-8000-000000000003.jsonl": "9b5b9ac12f9e970034f222ecf992e4f3d203c1a7ec452945825e7536ef7194ce",
+    ".codex/sessions/2026/01/15/rollout-2026-01-15T12-04-00-00000000-0000-4000-8000-000000000004.jsonl": "e9596bfb42a39d00617be7b48647b2cbee579f454976310caab2a49e8e7eef8d",
+    ".codex/sessions/2026/01/15/rollout-2026-01-15T12-05-00-00000000-0000-4000-8000-000000000005.jsonl": "f228d7c5789b27bd480ebb02b5f3ed167fe47a04d17171c14084cc6270495949",
+    "work/海报.txt": "a4b2b3aa8ceb498c7da3f0f48a1f8302fff51a71107a71bceb44cab284e04808",
+    "work/说明.txt": "70a1610f8f66a178a00932d433461ef2e1c6aa979c957e66896ee9ef1c9629e6"
+  },
+  "input_sha256_changes": {
+    ".codex/sessions/2026/01/15/rollout-2026-01-15T12-03-00-00000000-0000-4000-8000-000000000003.jsonl": "b67bdbbf7b7ea30659da919d2fe192ac0a4c82bebe7631f99a61f306b5c19994",
+    "work/海报.txt": "4366211f29f53da9698702865f635f7471da05107eadc0bbeb781da97eecdbd4"
+  },
+  "columns": [
+    "sessionwiki 0.35.1 (sessions)",
+    "Chatdex 0.2.0 (blocks)",
+    "AgentHistory 0.1.9 (messages)"
+  ],
+  "sessions_per_tool": 5,
+  "transcript_entries_by_stage": {
+    "first": [
+      16,
+      16,
+      15
+    ],
+    "updated": [
+      18,
+      18,
+      17
+    ],
+    "rebuilt": [
+      18,
+      18,
+      17
+    ]
+  },
+  "search_hits_first": {
+    "玻璃杯": [
+      1,
+      1,
+      0
+    ],
+    "绿色": [
+      1,
+      3,
+      1
+    ],
+    "水位": [
+      1,
+      1,
+      0
+    ],
+    "单轨提问": [
+      1,
+      0,
+      0
+    ],
+    "孤立答复": [
+      1,
+      1,
+      1
+    ],
+    "海报.txt": [
+      1,
+      1,
+      1
+    ],
+    "海报": [
+      1,
+      2,
+      1
+    ],
+    "为什么换成玻璃杯": [
+      1,
+      1,
+      1
+    ],
+    "为什么换成玻璃杯？": [
+      1,
+      1,
+      1
+    ]
+  },
+  "search_hits_updated_and_rebuilt": {
+    "玻璃杯": [
+      1,
+      1,
+      0
+    ],
+    "绿色": [
+      1,
+      3,
+      1
+    ],
+    "水位": [
+      1,
+      1,
+      0
+    ],
+    "单轨提问": [
+      1,
+      0,
+      0
+    ],
+    "孤立答复": [
+      1,
+      1,
+      1
+    ],
+    "海报.txt": [
+      1,
+      2,
+      2
+    ],
+    "海报": [
+      1,
+      4,
+      2
+    ],
+    "为什么换成玻璃杯": [
+      1,
+      1,
+      1
+    ],
+    "为什么换成玻璃杯？": [
+      1,
+      1,
+      1
+    ]
+  },
+  "sessionwiki_changed_short_ids": 5,
+  "sessionwiki_trace_hits": {
+    "work/说明.txt": 1,
+    "work/海报.txt": 0,
+    "work/课件.txt": 0
+  },
+  "chatdex_restic_0.20.0": {
+    "two_snapshots_after_removing_originals": {
+      "covered_total": 4,
+      "missing_total": 0,
+      "lost_total": 0,
+      "rescued_total": 1
+    },
+    "restored_poster_sha256": [
+      "a4b2b3aa8ceb498c7da3f0f48a1f8302fff51a71107a71bceb44cab284e04808",
+      "4366211f29f53da9698702865f635f7471da05107eadc0bbeb781da97eecdbd4"
+    ],
+    "late_only": {
+      "covered_total": 5,
+      "missing_total": 0,
+      "lost_total": 0,
+      "rescued_total": 0
+    },
+    "late_only_poster_sha256": [
+      "4366211f29f53da9698702865f635f7471da05107eadc0bbeb781da97eecdbd4"
+    ]
+  }
+}
