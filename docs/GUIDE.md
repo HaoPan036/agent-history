@@ -1,5 +1,7 @@
 # Agent History 使用手册
 
+想在交付时自动保存，以后直接问 AI 找回？从 [Skill 预览版](SKILL.md)开始。下面介绍手动搜索、保存和迁移。
+
 [返回首页](../README.md) · [同步与搜索](#同步与搜索) · [保存文件](#保存文件) · [换电脑](#换电脑) · [排错](#排错与升级) · [开发与测试](#开发与测试)
 
 ## 运行环境
@@ -327,7 +329,7 @@ AGENT_HISTORY_SESSIONWIKI="$sw" python3 -IB -m unittest discover -s tests -p liv
 ```sh
 out="$(mktemp -d)/alpha"
 python3 -IB tools/package_alpha.py "$out"
-(cd "$out" && shasum -a 256 -c agent-history-0.1.0-alpha.3.zip.sha256)
+(cd "$out" && shasum -a 256 -c agent-history-0.1.0-alpha.4.zip.sha256)
 ```
 
 包内只收录项目代码、测试、版本记录、许可证、公开文档和虚构样例。请把真实会话、个人配置、凭据、索引和备份留在包外。

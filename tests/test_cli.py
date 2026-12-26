@@ -35,7 +35,7 @@ class CatalogCommandTests(unittest.TestCase):
         return result.stdout
 
     def test_chinese_help_and_explicit_inputs(self):
-        self.assertEqual(self.command("--version").strip(), "0.1.0-alpha.3")
+        self.assertEqual(self.command("--version").strip(), "0.1.0-alpha.4")
         help_text = self.command("--help")
         for name in ("同步", "搜索", "重建", "保存"):
             self.assertIn(name, help_text)

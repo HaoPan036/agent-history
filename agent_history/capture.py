@@ -8,7 +8,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
-from ._storage import Stamp, directory, file_stamp, read_file
+from ._storage import Stamp, directory, excluded, file_stamp, read_file
 from .catalog import Root, transcript_files
 from .delivery import Result, save_delivery
 from .recovery import is_file_key
@@ -63,11 +63,12 @@ def _logs(path: Path) -> Iterator[tuple[Path, bytes]]:
                 yield log, read_file(parent, log.name, independent=True)
 
 
-def _inspect(folder: int, ref: str, root: Path, archive: Path) -> tuple[Stamp | None, str | None]:
+def inspect_delivery(folder: int, ref: str, root: Path, archive: Path) -> tuple[Stamp | None, str | None]:
     # A transcript is untrusted. Inspect metadata only until a candidate is selected.
     if (not is_file_key(ref) or not ref.isprintable()
             or any(part.startswith(".") for part in Path(ref).parts)
-            or ref.endswith(".jsonl") or (root / ref).is_relative_to(archive)):
+            or excluded(Path(ref)) or ref.lower().endswith((".jsonl", ".jsonl.zst"))
+            or (root / ref).is_relative_to(archive)):
         return None, "自动保存不接受该路径"
     try:
         with directory(Path(ref).parent, parent=folder) as parent:
@@ -124,7 +125,7 @@ def discover(root: Path, archive: Path, sources: list[Root],
                     if file is not None and ref != file:
                         continue
                     last = session["turns"][-1]
-                    stamp, problem = _inspect(folder, ref, root, archive)
+                    stamp, problem = inspect_delivery(folder, ref, root, archive)
                     identity = [source, digest, str(root), str(archive), last["id"], ref, stamp]
                     pick = hashlib.sha256(json.dumps(identity).encode()).hexdigest()[:16]
                     found.append(Candidate(source, key[1], last["id"], ref,

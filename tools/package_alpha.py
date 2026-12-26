@@ -29,12 +29,14 @@ agent_history/delivery.py
 agent_history/recovery.py
 agent_history/search.py
 agent_history/sessions.py
+agent_history/skill.py
 benchmarks/fixture.py
 benchmarks/observations.json
 docs/COMPARISON.md
 docs/EVALUATION.md
 docs/GUIDE.md
 docs/PLAN.md
+docs/SKILL.md
 examples/catalog_demo.py
 examples/claude_code.expected.json
 examples/claude_code.jsonl.example
@@ -43,6 +45,10 @@ examples/codex.jsonl.example
 examples/delivery_demo.py
 examples/recovery-cases.json
 examples/search_demo.py
+examples/skill_demo.py
+skills/agent-history/SKILL.md
+skills/agent-history/agents/openai.yaml
+skills/agent-history/scripts/history.py
 tests/live_sessionwiki.py
 tests/test_capture.py
 tests/test_catalog.py
@@ -55,7 +61,9 @@ tests/test_recovery.py
 tests/test_save_cli.py
 tests/test_search.py
 tests/test_sessions.py
+tests/test_skill.py
 tests/test_turn_files.py
+tools/install_skill.py
 tools/package_alpha.py
 """.split()
 

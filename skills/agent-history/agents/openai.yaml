@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent History"
+  short_description: "在当前项目里找回 Codex 和 Claude Code 的旧问答与文件版本"
+  default_prompt: "用 $agent-history 找回上次讨论的初稿，保留现在的版本。"

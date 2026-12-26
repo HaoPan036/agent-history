@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "agent-history-0.1.0-alpha.3"
+NAME = "agent-history-0.1.0-alpha.4"
 
 
 class PackageTests(unittest.TestCase):
@@ -42,7 +42,11 @@ class PackageTests(unittest.TestCase):
         self.assertNotIn("docs/HANDOFF", (copy / "README.md").read_text())
         for path in ("agent_history/capture.py", "tests/test_save_cli.py", "tests/test_capture.py",
                      "docs/GUIDE.md", "agent_history/catalog.py", "tests/test_catalog.py",
-                     "tests/test_growth.py", "examples/catalog_demo.py"):
+                     "tests/test_growth.py", "examples/catalog_demo.py",
+                     "docs/SKILL.md", "agent_history/skill.py", "tools/install_skill.py",
+                     "examples/skill_demo.py", "tests/test_skill.py",
+                     "skills/agent-history/SKILL.md", "skills/agent-history/agents/openai.yaml",
+                     "skills/agent-history/scripts/history.py"):
             self.assertTrue((copy / path).is_file(), path)
         for path in (".git/config", "local/index.db", "docs/internal.md", "docs/PILOT_ALPHA2.md",
                      "agent_history/leak.py",

@@ -11,6 +11,10 @@ from uuid import uuid4
 from .recovery import is_file_key
 
 
+def excluded(path: Path) -> bool:
+    return any(part.casefold() == "account" for part in path.parts)
+
+
 @contextmanager
 def directory(path: Path, *, create: bool = False, parent: int | None = None) -> Iterator[int]:
     """Open each component before using it. Only the last directory may be new."""

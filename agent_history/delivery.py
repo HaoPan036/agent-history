@@ -70,7 +70,7 @@ def _validate(key: str, entry: Entry) -> None:
     elif (not isinstance(digest, str) or not re.fullmatch("[a-f0-9]{64}", digest)
           or entry["saved_path"] != f"sha256-{digest}.blob"
           or entry["saved_path"] == entry["ref"] or entry["turn_id"].startswith("line:")
-          or entry["evidence"] != "explicit_delivery"
+          or entry["evidence"] not in ("explicit_delivery", "hook_delivery")
           or not isinstance(entry["saved_at"], str) or not entry["saved_at"].strip()):
         raise ValueError("invalid delivery evidence")
 
@@ -129,7 +129,7 @@ def _unbound(session: Session, turn: ParsedTurn, ref: str) -> Entry:
 
 def save_delivery(
     archive: Path, session: Session, *, turn_id: str, root: Path, ref: str,
-    expected: Stamp | None = None,
+    expected: Stamp | None = None, automatic: bool = False,
 ) -> Result:
     """Capture the explicitly selected file at the point of delivery."""
     turns = session["turns"]
@@ -143,10 +143,10 @@ def save_delivery(
         data = read_file(workspace, ref, independent=expected is not None, expected=expected)
     with directory(archive, create=True) as folder:
         fcntl.flock(folder, fcntl.LOCK_EX)
-        return _capture(folder, session, ref, data)
+        return _capture(folder, session, ref, data, automatic)
 
 
-def _capture(folder: int, session: Session, ref: str, data: bytes) -> Result:
+def _capture(folder: int, session: Session, ref: str, data: bytes, automatic: bool) -> Result:
     digest = hashlib.sha256(data).hexdigest()
     turns = session["turns"]
     try:
@@ -173,7 +173,7 @@ def _capture(folder: int, session: Session, ref: str, data: bytes) -> Result:
             raise ValueError("stored delivery failed verification")
         return verified
     name = f"sha256-{digest}.blob"
-    entry.update(sha256=digest, saved_path=name, evidence="explicit_delivery",
+    entry.update(sha256=digest, saved_path=name, evidence="hook_delivery" if automatic else "explicit_delivery",
                  saved_at=datetime.now(timezone.utc).isoformat())
     _validate(key, entry)
     entries[key] = entry
@@ -251,11 +251,14 @@ def deliveries_for_turn(archive: Path | None, session: Session, turn: ParsedTurn
 def restore_delivery(
     archive: Path, delivery_id: str, output: Path, *,
     expected: tuple[str | None, str | None, str | None] | None = None,
+    require_suffix: str | None = None,
 ) -> Result:
     with directory(archive) as folder:
         entry = _read(folder).get(delivery_id)
         if entry is None:
             raise ValueError("unknown delivery ID")
+        if require_suffix is not None and Path(entry["ref"]).suffix.lower() != require_suffix.lower():
+            raise ValueError("restore extension must match the saved file")
         if expected is not None and (entry["question"], entry["answer"], entry["saved_path"]) != expected:
             raise ValueError("交付记录与检索结果不再一致，请重新查询")
         result, data = _verify(folder, delivery_id, entry)
